@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.S Restro | Modern Café in Udaipur Wati</title>
+    <meta name="description" content="Experience the future of café culture at S.S Restro - a digital café universe in Udaipur Wati">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="coffee-cup-loader">
+                <div class="cup">
+                    <div class="steam"></div>
+                    <div class="steam steam-2"></div>
+                    <div class="steam steam-3"></div>
+                </div>
+            </div>
+            <h2 class="loader-text">S.S Restro</h2>
+            <p class="loader-subtitle">Entering the digital café...</p>
+        </div>
+    </div>
+
+    <!-- 3D Canvas Container -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="main-nav">
+        <div class="nav-logo">
+            <span class="logo-text" data-text="S.S Restro">S.S Restro</span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link" data-item="coffee-bean">
+                <i class="fas fa-coffee"></i>
+                <span>Home</span>
+            </a></li>
+            <li><a href="#menu" class="nav-link" data-item="mug">
+                <i class="fas fa-mug-hot"></i>
+                <span>Menu</span>
+            </a></li>
+            <li><a href="#about" class="nav-link" data-item="pastry">
+                <i class="fas fa-cookie"></i>
+                <span>About</span>
+            </a></li>
+            <li><a href="#reservations" class="nav-link" data-item="reservation">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Reservations</span>
+            </a></li>
+            <li><a href="#contact" class="nav-link" data-item="contact">
+                <i class="fas fa-comments"></i>
+                <span>Contact</span>
+            </a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <button class="cart-btn" id="cart-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </button>
+            <button class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav-header">
+            <h2>S.S Restro</h2>
+            <button class="mobile-nav-close" id="mobile-nav-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="#home" class="mobile-nav-link">Home</a></li>
+            <li><a href="#menu" class="mobile-nav-link">Menu</a></li>
+            <li><a href="#about" class="mobile-nav-link">About</a></li>
+            <li><a href="#reservations" class="mobile-nav-link">Reservations</a></li>
+            <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section" id="home" data-section="home">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="title-line">Welcome to</span>
+                        <span class="title-main neon-text">S.S Restro</span>
+                        <span class="title-sub">Digital Café Experience</span>
+                    </h1>
+                    <p class="hero-description">
+                        Where café culture meets digital futurism. Immerse yourself in a cutting-edge 
+                        3D café experience in the heart of Udaipur Wati.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#menu" class="btn btn-primary">
+                            <span>Explore Menu</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#reservations" class="btn btn-secondary">
+                            <span>Book Table</span>
+                            <i class="fas fa-calendar"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 3D Coffee Cup Display -->
+                <div class="hero-3d" id="hero-3d">
+                    <!-- Three.js will render here -->
+                </div>
+                
+                <div class="scroll-indicator">
+                    <span>Scroll to explore</span>
+                    <div class="scroll-arrow">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section class="menu-section" id="menu" data-section="menu">
+            <div class="section-header">
+                <h2 class="section-title">Our <span class="neon-text">Menu</span></h2>
+                <p class="section-subtitle">Crafted with passion, served with style</p>
+            </div>
+            
+            <!-- Category Tabs -->
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="coffee">
+                    <i class="fas fa-coffee"></i>
+                    <span>Coffee</span>
+                </button>
+                <button class="category-btn" data-category="tea">
+                    <i class="fas fa-mug-hot"></i>
+                    <span>Tea</span>
+                </button>
+                <button class="category-btn" data-category="pastries">
+                    <i class="fas fa-cookie"></i>
+                    <span>Pastries</span>
+                </button>
+                <button class="category-btn" data-category="desserts">
+                    <i class="fas fa-birthday-cake"></i>
+                    <span>Desserts</span>
+                </button>
+            </div>
+            
+            <!-- Menu Grid -->
+            <div class="menu-grid" id="menu-grid">
+                <!-- Menu items will be loaded dynamically -->
+            </div>
+            
+            <!-- Live Menu Update Indicator -->
+            <div class="live-indicator">
+                <span class="pulse"></span>
+                <span>Live Updates</span>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about" data-section="about">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">Our <span class="neon-text">Story</span></h2>
+                    <p>
+                        Nestled in the vibrant city of Udaipur Wati, S.S Restro brings a revolutionary 
+                        café experience that blends traditional hospitality with cutting-edge technology.
+                    </p>
+                    <p>
+                        Our digital-first approach doesn't mean we compromise on quality. Every cup of coffee 
+                        is crafted from the finest beans, every pastry is freshly baked, and every customer 
+                        is treated like family.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="5">0</span>
+                            <span class="stat-label">Years of Excellence</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="10000">0</span>
+                            <span class="stat-label">Happy Customers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="50">0</span>
+                            <span class="stat-label">Signature Items</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="about-3d" id="about-3d">
+                        <!-- Three.js café interior -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reservations Section -->
+        <section class="reservations-section" id="reservations" data-section="reservations">
+            <div class="section-header">
+                <h2 class="section-title">Book a <span class="neon-text">Table</span></h2>
+                <p class="section-subtitle">Reserve your spot in the digital café</p>
+            </div>
+            
+            <form class="reservation-form" id="reservation-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="res-name">Your Name</label>
+                        <input type="text" id="res-name" name="name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="res-email">Email</label>
+                        <input type="email" id="res-email" name="email" required placeholder="your@email.com">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="res-phone">Phone</label>
+                        <input type="tel" id="res-phone" name="phone" required placeholder="+91 XXXXX XXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="res-date">Date</label>
+                        <input type="date" id="res-date" name="date" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="res-time">Time</label>
+                        <input type="time" id="res-time" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-guests">Number of Guests</label>
+                        <select id="res-guests" name="guests" required>
+                            <option value="">Select guests</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5">5 People</option>
+                            <option value="6">6 People</option>
+                            <option value="7+">7+ People</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label for="res-special">Special Requests</label>
+                    <textarea id="res-special" name="special" rows="3" placeholder="Any special occasions or dietary requirements?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <span>Confirm Reservation</span>
+                    <i class="fas fa-check"></i>
+                </button>
+            </form>
+            
+            <div class="reservation-status" id="reservation-status"></div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section" id="contact" data-section="contact">
+            <div class="section-header">
+                <h2 class="section-title">Contact <span class="neon-text">Us</span></h2>
+                <p class="section-subtitle">We'd love to hear from you</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Udaipur Wati, Rajasthan, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 XXX XXX XXXX</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>hello@ssrestro.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Mon-Sun: 8:00 AM - 11:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Live Chat Widget -->
+                <div class="chat-widget" id="chat-widget">
+                    <button class="chat-toggle" id="chat-toggle">
+                        <i class="fas fa-comments"></i>
+                        <span class="chat-badge" id="chat-badge">0</span>
+                    </button>
+                    <div class="chat-window" id="chat-window">
+                        <div class="chat-header">
+                            <h4>Live Chat</h4>
+                            <button class="chat-close" id="chat-close">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="chat-message bot">
+                                <p>👋 Hello! Welcome to S.S Restro. How can we help you today?</p>
+                            </div>
+                        </div>
+                        <form class="chat-input-form" id="chat-form">
+                            <input type="text" id="chat-input" placeholder="Type your message...">
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Tracking Section -->
+        <div class="order-tracking" id="order-tracking">
+            <div class="order-header">
+                <h3>Your Order</h3>
+                <button class="order-close" id="order-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="order-items" id="order-items">
+                <!-- Order items will be added here -->
+            </div>
+            <div class="order-total">
+                <span>Total:</span>
+                <span id="order-total-amount">₹0</span>
+            </div>
+            <div class="order-status-tracker" id="order-status-tracker">
+                <div class="status-step active" data-status="received">
+                    <i class="fas fa-check"></i>
+                    <span>Order Received</span>
+                </div>
+                <div class="status-step" data-status="preparing">
+                    <i class="fas fa-fire"></i>
+                    <span>Preparing</span>
+                </div>
+                <div class="status-step" data-status="ready">
+                    <i class="fas fa-bell"></i>
+                    <span>Ready</span>
+                </div>
+                <div class="status-step" data-status="delivered">
+                    <i class="fas fa-check-double"></i>
+                    <span>Delivered</span>
+                </div>
+            </div>
+            <button class="btn btn-primary order-btn" id="place-order-btn">
+                <span>Place Order</span>
+                <i class="fas fa-shopping-bag"></i>
+            </button>
+        </div>
+
+        <!-- Cart Sidebar -->
+        <div class="cart-sidebar" id="cart-sidebar">
+            <div class="cart-header">
+                <h3>Your Cart</h3>
+                <button class="cart-close" id="cart-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be added here -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total-amount">₹0</span>
+                </div>
+                <button class="btn btn-primary checkout-btn" id="checkout-btn">
+                    <span>Checkout</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3>S.S Restro</h3>
+                <p>The Future of Café Culture</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#reservations">Reservations</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 S.S Restro. All rights reserved. | Designed with ☕ & 🎨</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/websocket.js"></script>
+</body>
+</html>
